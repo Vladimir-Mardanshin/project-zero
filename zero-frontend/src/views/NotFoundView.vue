@@ -1,0 +1,1 @@
+<template><section class="page-heading not-found"><span class="eyebrow">404 / НЕМНОГО НЕ ТУДА</span><h1>Этой страницы нет.</h1><p>Но есть много интересного на главной.</p><RouterLink class="button" to="/">На главную ↗</RouterLink></section></template>

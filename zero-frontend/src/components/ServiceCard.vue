@@ -1,0 +1,2 @@
+<script setup>defineProps({ category: Object, index: Number })</script>
+<template><RouterLink :to="`/services/${category.slug}`" class="service-card"><div class="card-top"><span class="service-icon">{{ category.icon }}</span><span>/ 0{{ index + 1 }}</span></div><h3>{{ category.title }}</h3><p>{{ category.description }}</p><div class="card-bottom"><div class="tags"><span v-for="tag in category.tags" :key="tag">{{ tag }}</span></div><span>↗</span></div></RouterLink></template>

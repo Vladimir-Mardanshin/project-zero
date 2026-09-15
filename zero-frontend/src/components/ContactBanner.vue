@@ -1,0 +1,1 @@
+<template><section class="contact-banner"><div><span class="eyebrow">НАЧНЁМ С РАЗГОВОРА</span><h2>Есть идея?<br>Давайте воплотим.</h2><p>Расскажите о своей задаче — вместе найдём решение.</p></div><RouterLink class="button" to="/contact">Обсудить проект ↗</RouterLink><span class="banner-star" aria-hidden="true">✳</span></section></template>

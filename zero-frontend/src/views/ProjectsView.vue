@@ -1,0 +1,8 @@
+<script setup>
+import { computed, ref } from 'vue'
+import { categories, projects } from '../data/content'
+import ContactBanner from '../components/ContactBanner.vue'
+const selected = ref('all')
+const filtered = computed(() => projects.filter(item => selected.value === 'all' || item.category === selected.value))
+</script>
+<template><section class="page-heading"><span class="eyebrow">ПОРТФОЛИО ZERO</span><h1>Идеи обретают форму.</h1><p>Сайты, сервисы и визуальные системы. Каждый проект начинается с задачи.</p><span class="demo-label">Демонстрационные проекты</span></section><section class="section page-content"><div class="filters" aria-label="Фильтр проектов"><button :class="{ selected: selected === 'all' }" :aria-pressed="selected === 'all'" @click="selected = 'all'">Все проекты</button><button v-for="category in categories" :key="category.slug" :class="{ selected: selected === category.slug }" :aria-pressed="selected === category.slug" @click="selected = category.slug">{{ category.title }}</button></div><div class="projects-grid"><RouterLink v-for="project in filtered" :key="project.slug" :to="`/projects/${project.slug}`"><div :class="['project-art', project.color]"><span>{{ project.subtitle }}</span><strong>{{ project.word }}</strong><i>↗</i></div><div class="project-caption"><h2>{{ project.title }}</h2><span>{{ project.type }} ↗</span></div></RouterLink></div><div v-if="!filtered.length" class="empty-state"><h2>Скоро здесь появятся проекты</h2><p>А пока посмотрите другие направления нашей работы.</p><button class="button" @click="selected = 'all'">Все проекты ↗</button></div></section><ContactBanner /></template>
